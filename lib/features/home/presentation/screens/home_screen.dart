@@ -38,14 +38,27 @@ class HomeScreen extends StatelessWidget {
                     ),
                   ],
                 ),
-                Text("Your tasks"),
-                Text("A little less on your mind."),
+                SizedBox(height: 24),
+                Text(
+                  "Your tasks",
+                  style: TextStyle(
+                    fontFamily: "Inter",
+                    fontSize: 34,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+                Text(
+                  "A little less on your mind.",
+                  style: TextStyle(fontFamily: "Inter", fontSize: 13),
+                ),
               ],
             ),
+            SizedBox(height: 34),
             // Notes section
             Column(
               children: [
                 Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
                       "YOUR TASKS",
@@ -59,6 +72,30 @@ class HomeScreen extends StatelessWidget {
                   ],
                 ),
               ],
+            ),
+            // Add task button
+            InkWell(
+              onTap: () {},
+              child: Ink(
+                decoration: BoxDecoration(
+                  color: Colors.black,
+                  borderRadius: BorderRadius.circular(28),
+                ),
+                height: 56,
+                width: double.infinity,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Icon(Icons.add, color: Colors.white, size: 14,),
+                    SizedBox(width: 5,),
+                    Text(
+                      "New task",
+                      style: TextStyle(color: Colors.white),
+                    ),
+                  ],
+                ),
+              ),
             ),
           ],
         ),
