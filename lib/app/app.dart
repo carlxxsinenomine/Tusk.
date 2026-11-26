@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:tusky/features/add_task/presentation/screens/add_task_screen.dart';
 import 'package:tusky/features/home/presentation/screens/home_screen.dart';
+import 'package:tusky/features/view_task/presentation/screens/view_task_screen.dart';
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -16,6 +17,7 @@ class MyApp extends StatelessWidget {
       routes: {
         HomeScreen.path: (context) => HomeScreen(),
         AddTaskScreen.path: (context) => AddTaskScreen(),
+        ViewTaskScreen.path:(context) => ViewTaskScreen()
       },
     );
   }

@@ -2,7 +2,14 @@ import 'package:flutter/material.dart';
 
 class Header extends StatelessWidget {
   final VoidCallback onTap;
-  const Header({super.key, required this.onTap});
+  final String headerTitle;
+  final String headerDescription;
+  const Header({
+    super.key,
+    required this.onTap,
+    required this.headerDescription,
+    required this.headerTitle,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +43,7 @@ class Header extends StatelessWidget {
         ),
         SizedBox(height: 24),
         Text(
-          "New task",
+          headerTitle,
           style: TextStyle(
             fontFamily: "Inter",
             fontSize: 34,
@@ -44,7 +51,7 @@ class Header extends StatelessWidget {
           ),
         ),
         Text(
-          "A clear thought. A simple next step.",
+          headerDescription,
           style: TextStyle(
             fontFamily: "Inter",
             fontSize: 13,
