@@ -33,7 +33,8 @@ class HomeScreen extends StatelessWidget {
                       style: TextStyle(
                         fontFamily: "inter",
                         fontSize: 9,
-                        fontWeight: FontWeight.w400,
+                        fontWeight: FontWeight.w500,
+                        color: Colors.black,
                       ),
                     ),
                   ],
@@ -73,29 +74,159 @@ class HomeScreen extends StatelessWidget {
                 ),
               ],
             ),
-            // Add task button
-            InkWell(
-              onTap: () {},
-              child: Ink(
-                decoration: BoxDecoration(
-                  color: Colors.black,
-                  borderRadius: BorderRadius.circular(28),
-                ),
-                height: 56,
-                width: double.infinity,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.center,
+            const SizedBox(height: 18),
+            GestureDetector(
+              child: Container(
+                margin: EdgeInsets.only(bottom: 14),
+                child: Column(
                   children: [
-                    Icon(Icons.add, color: Colors.white, size: 14,),
-                    SizedBox(width: 5,),
-                    Text(
-                      "New task",
-                      style: TextStyle(color: Colors.white),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text(
+                                "Plan the week",
+                                style: TextStyle(
+                                  fontFamily: "Inter",
+                                  fontSize: 17,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                              const Text(
+                                "Review your priorities and choose three things to focus on.",
+                                style: TextStyle(
+                                  fontSize: 13,
+                                  color: Colors.black,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: 14),
+                        const Icon(Icons.arrow_forward_ios, size: 14),
+                      ],
                     ),
+                    Divider(thickness: 1, color: Colors.black),
                   ],
                 ),
               ),
+            ),
+            GestureDetector(
+              child: Container(
+                margin: EdgeInsets.only(bottom: 14),
+                child: Column(
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text(
+                                "Plan the week",
+                                style: TextStyle(
+                                  fontFamily: "Inter",
+                                  fontSize: 17,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                              const Text(
+                                "Review your priorities and choose three things to focus on.",
+                                style: TextStyle(
+                                  fontSize: 13,
+                                  color: Colors.black,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: 14),
+                        const Icon(Icons.arrow_forward_ios, size: 14),
+                      ],
+                    ),
+                    Divider(thickness: 1, color: Colors.black),
+                  ],
+                ),
+              ),
+            ),
+            GestureDetector(
+              child: Container(
+                margin: EdgeInsets.only(bottom: 14),
+                child: Column(
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text(
+                                "Plan the week",
+                                style: TextStyle(
+                                  fontFamily: "Inter",
+                                  fontSize: 17,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                              const Text(
+                                "Review your priorities and choose three things to focus on.",
+                                style: TextStyle(
+                                  fontSize: 13,
+                                  color: Colors.black,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: 14),
+                        const Icon(Icons.arrow_forward_ios, size: 14),
+                      ],
+                    ),
+                    Divider(thickness: 1, color: Colors.black),
+                  ],
+                ),
+              ),
+            ),
+
+            // Add task button
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                InkWell(
+                  borderRadius: BorderRadius.circular(28),
+                  onTap: () {},
+                  child: Ink(
+                    decoration: BoxDecoration(
+                      color: Colors.black,
+                      borderRadius: BorderRadius.circular(28),
+                    ),
+                    height: 56,
+                    width: double.infinity,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        const Icon(Icons.add, color: Colors.white, size: 14),
+                        const SizedBox(width: 5),
+                        const Text(
+                          "New task",
+                          style: TextStyle(color: Colors.white),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 14,),
+                const Text(
+                  "Keep it simple. Make it happen.",
+                  style: TextStyle(fontSize: 11, color: Colors.black),
+                ),
+              ],
             ),
           ],
         ),
