@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:tusky/features/home/presentation/widgets/item_card.dart';
 
 class HomeScreen extends StatelessWidget {
   static const String path = '/home';
@@ -75,124 +76,9 @@ class HomeScreen extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 18),
-            GestureDetector(
-              child: Container(
-                margin: EdgeInsets.only(bottom: 14),
-                child: Column(
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              const Text(
-                                "Plan the week",
-                                style: TextStyle(
-                                  fontFamily: "Inter",
-                                  fontSize: 17,
-                                  fontWeight: FontWeight.w500,
-                                ),
-                              ),
-                              const Text(
-                                "Review your priorities and choose three things to focus on.",
-                                style: TextStyle(
-                                  fontSize: 13,
-                                  color: Colors.black,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        const SizedBox(width: 14),
-                        const Icon(Icons.arrow_forward_ios, size: 14),
-                      ],
-                    ),
-                    Divider(thickness: 1, color: Colors.black),
-                  ],
-                ),
-              ),
+            Expanded(
+              child: ListView(children: [ItemCard(), ItemCard(), ItemCard()]),
             ),
-            GestureDetector(
-              child: Container(
-                margin: EdgeInsets.only(bottom: 14),
-                child: Column(
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              const Text(
-                                "Plan the week",
-                                style: TextStyle(
-                                  fontFamily: "Inter",
-                                  fontSize: 17,
-                                  fontWeight: FontWeight.w500,
-                                ),
-                              ),
-                              const Text(
-                                "Review your priorities and choose three things to focus on.",
-                                style: TextStyle(
-                                  fontSize: 13,
-                                  color: Colors.black,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        const SizedBox(width: 14),
-                        const Icon(Icons.arrow_forward_ios, size: 14),
-                      ],
-                    ),
-                    Divider(thickness: 1, color: Colors.black),
-                  ],
-                ),
-              ),
-            ),
-            GestureDetector(
-              child: Container(
-                margin: EdgeInsets.only(bottom: 14),
-                child: Column(
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              const Text(
-                                "Plan the week",
-                                style: TextStyle(
-                                  fontFamily: "Inter",
-                                  fontSize: 17,
-                                  fontWeight: FontWeight.w500,
-                                ),
-                              ),
-                              const Text(
-                                "Review your priorities and choose three things to focus on.",
-                                style: TextStyle(
-                                  fontSize: 13,
-                                  color: Colors.black,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        const SizedBox(width: 14),
-                        const Icon(Icons.arrow_forward_ios, size: 14),
-                      ],
-                    ),
-                    Divider(thickness: 1, color: Colors.black),
-                  ],
-                ),
-              ),
-            ),
-
             // Add task button
             Column(
               crossAxisAlignment: CrossAxisAlignment.center,
@@ -221,11 +107,12 @@ class HomeScreen extends StatelessWidget {
                     ),
                   ),
                 ),
-                const SizedBox(height: 14,),
+                const SizedBox(height: 14),
                 const Text(
                   "Keep it simple. Make it happen.",
                   style: TextStyle(fontSize: 11, color: Colors.black),
                 ),
+                const SizedBox(height: 14),
               ],
             ),
           ],
