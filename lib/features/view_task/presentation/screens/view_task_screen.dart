@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:tusky/core/theme/theme.dart';
 import 'package:tusky/shared/widgets/button_component.dart';
 import 'package:tusky/shared/widgets/header.dart';
+import 'package:tusky/shared/widgets/small_header.dart';
 
 class ViewTaskScreen extends StatelessWidget {
   static const String path = "/view_task";
@@ -25,10 +26,7 @@ class ViewTaskScreen extends StatelessWidget {
             Expanded(
               child: ListView(
                 children: [
-                  const Text(
-                    "TITLE",
-                    style: TextStyle(fontSize: 11, fontWeight: FontWeight.w500),
-                  ),
+                  SmallHeader(label: "TITLE"),
                   const SizedBox(height: 8),
                   Text(
                     "Plan of the week",
@@ -39,10 +37,7 @@ class ViewTaskScreen extends StatelessWidget {
                     ),
                   ),
                   const Divider(thickness: 1, color: Colors.black, height: 40),
-                  const Text(
-                    "DESCRIPTION",
-                    style: TextStyle(fontSize: 11, fontWeight: FontWeight.w500),
-                  ),
+                  SmallHeader(label: "DESCRIPTION"),
                   const SizedBox(height: 8),
                   Text(
                     "Review your priorities and choose three things to focus on. Leave a little room for the unexpected. A lighter week starts with a little intention.",
@@ -52,6 +47,8 @@ class ViewTaskScreen extends StatelessWidget {
               ),
             ),
             ButtonComponent(
+              buttonColor: Colors.white,
+              textColor: Colors.black,
               buttonLabel: "Back to tasks",
               buttonDesc: "Back to your lists, whenever you're ready",
               onTap: () {

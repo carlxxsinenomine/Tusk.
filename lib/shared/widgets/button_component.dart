@@ -4,11 +4,16 @@ class ButtonComponent extends StatelessWidget {
   final String buttonLabel;
   final String buttonDesc;
   final VoidCallback onTap;
+  final Color? textColor;
+  final Color? buttonColor;
   const ButtonComponent({
     super.key,
     required this.buttonLabel,
     required this.buttonDesc,
-    required this.onTap
+    required this.onTap,
+
+    this.textColor,
+    this.buttonColor,
   });
 
   @override
@@ -21,8 +26,9 @@ class ButtonComponent extends StatelessWidget {
           onTap: onTap,
           child: Ink(
             decoration: BoxDecoration(
-              color: Colors.black,
+              color: buttonColor ?? Colors.black,
               borderRadius: BorderRadius.circular(28),
+              border: Border.all(color: Colors.black),
             ),
             height: 56,
             width: double.infinity,
@@ -32,8 +38,8 @@ class ButtonComponent extends StatelessWidget {
               children: [
                 Text(
                   "$buttonLabel",
-                  style: const TextStyle(
-                    color: Colors.white,
+                  style: TextStyle(
+                    color: textColor ?? Colors.white,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
