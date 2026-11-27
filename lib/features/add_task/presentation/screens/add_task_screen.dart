@@ -21,7 +21,7 @@ class AddTaskScreen extends StatelessWidget {
                 Navigator.pop(context);
               },
             ),
-            SizedBox(height: 34),
+            const SizedBox(height: 34),
             Expanded(
               child: ListView(
                 children: [

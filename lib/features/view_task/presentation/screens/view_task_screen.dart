@@ -21,7 +21,36 @@ class ViewTaskScreen extends StatelessWidget {
                 Navigator.pop(context);
               },
             ),
-            Expanded(child: ListView()),
+            const SizedBox(height: 34),
+            Expanded(
+              child: ListView(
+                children: [
+                  const Text(
+                    "TITLE",
+                    style: TextStyle(fontSize: 11, fontWeight: FontWeight.w500),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    "Plan of the week",
+                    style: TextStyle(
+                      fontSize: 29,
+                      letterSpacing: -.8,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                  const Divider(thickness: 1, color: Colors.black, height: 40),
+                  const Text(
+                    "DESCRIPTION",
+                    style: TextStyle(fontSize: 11, fontWeight: FontWeight.w500),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    "Review your priorities and choose three things to focus on. Leave a little room for the unexpected. A lighter week starts with a little intention.",
+                    style: TextStyle(fontSize: 17),
+                  ),
+                ],
+              ),
+            ),
             ButtonComponent(
               buttonLabel: "Back to tasks",
               buttonDesc: "Back to your lists, whenever you're ready",

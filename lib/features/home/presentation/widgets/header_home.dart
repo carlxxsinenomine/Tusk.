@@ -38,6 +38,7 @@ class Header extends StatelessWidget {
             fontFamily: "Inter",
             fontSize: 34,
             fontWeight: FontWeight.w500,
+            letterSpacing: -1.3
           ),
         ),
         Text(
