@@ -1,5 +1,5 @@
 import 'package:isar_community/isar.dart';
-import 'package:tusky/features/add_task/data/models/task_collection.dart';
+import 'package:tusky/features/home/data/models/task_collection.dart';
 
 class LocalDataSource {
   final Isar _isar;
