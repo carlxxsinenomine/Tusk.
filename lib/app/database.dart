@@ -1,6 +1,6 @@
 import 'package:isar_community/isar.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:tusky/features/add_task/data/models/task_collection.dart';
+import 'package:tusky/features/home/data/models/task_collection.dart';
 
 Future<Isar> openAppDatabase() async {
   final directory = await getApplicationDocumentsDirectory();
