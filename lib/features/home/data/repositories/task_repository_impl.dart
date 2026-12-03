@@ -27,7 +27,7 @@ class TaskRepositoryImpl implements TaskRepository {
   }
 
   @override
-  Future<Either<TaskFailure, TaskEntity>> getTask(String taskID) async {
+  Future<Either<TaskFailure, TaskEntity?>> getTask(String taskID) async {
     try {
       final taskEntityItem = await _local.getByTaskID(taskID);
       return Right(taskEntityItem!.toDomain());
