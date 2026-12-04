@@ -64,9 +64,13 @@ class HomeScreen extends ConsumerWidget {
                   child: tasks.isEmpty
                       ? Center(child: Text("No task yet"))
                       : ListView.builder(
+                          itemCount: tasks.length,
                           itemBuilder: (context, index) {
                             final task = tasks[index];
-                            return ItemCard();
+                            return ItemCard(
+                              title: task.title,
+                              description: task.description,
+                            );
                           },
                         ),
                 ),
