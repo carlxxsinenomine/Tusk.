@@ -1,17 +1,23 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tusky/core/theme/theme.dart';
 import 'package:tusky/features/add_task/presentation/screens/add_task_screen.dart';
+import 'package:tusky/features/home/presentation/view_models/task_state.dart';
+import 'package:tusky/features/home/presentation/view_models/task_view_model.dart';
 import 'package:tusky/features/home/presentation/widgets/header_home.dart';
 import 'package:tusky/features/home/presentation/widgets/item_card.dart';
 import 'package:tusky/shared/widgets/button_component.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends ConsumerWidget {
   static const String path = '/home';
 
   const HomeScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final state = ref.watch(tasksViewModelProvider);
+    void retry() => ref.read(tasksViewModelProvider.notifier).refresh();
+
     return Scaffold(
       body: Padding(
         padding: ScreenLayout.screenPadding,
@@ -20,6 +26,7 @@ class HomeScreen extends StatelessWidget {
             // Header
             Header(),
             SizedBox(height: 34),
+
             // Notes section
             Column(
               children: [
@@ -40,8 +47,30 @@ class HomeScreen extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 18),
-            Expanded(
-              child: ListView(children: [ItemCard(), ItemCard(), ItemCard()]),
+            state.when(
+              skipLoadingOnRefresh: false,
+              skipLoadingOnReload: false,
+              loading: () => const Center(child: CircularProgressIndicator()),
+              error: (error, stackTrace) => _ErrorView(
+                message: "Something unexpected went wrong.",
+                onRetry: retry,
+              ),
+              data: (value) => switch (value) {
+                TasksError(:final failure) => _ErrorView(
+                  message: failure.message,
+                  onRetry: retry,
+                ),
+                TasksLoaded(:final tasks) => Expanded(
+                  child: tasks.isEmpty
+                      ? Center(child: Text("No task yet"))
+                      : ListView.builder(
+                          itemBuilder: (context, index) {
+                            final task = tasks[index];
+                            return ItemCard();
+                          },
+                        ),
+                ),
+              },
             ),
             // Add task button
             ButtonComponent(
@@ -53,6 +82,25 @@ class HomeScreen extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _ErrorView extends StatelessWidget {
+  final String message;
+  final VoidCallback onRetry;
+  const _ErrorView({super.key, required this.message, required this.onRetry});
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(message, textAlign: TextAlign.center),
+          TextButton(onPressed: onRetry, child: const Text("Retry")),
+        ],
       ),
     );
   }
