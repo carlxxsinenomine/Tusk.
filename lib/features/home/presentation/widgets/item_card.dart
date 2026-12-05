@@ -4,15 +4,14 @@ import 'package:tusky/features/view_task/presentation/screens/view_task_screen.d
 class ItemCard extends StatelessWidget {
   final String title;
   final String description;
+  final VoidCallback onTap;
 
-  const ItemCard({super.key, required this.title, required this.description});
+  const ItemCard({super.key, required this.title, required this.description, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () {
-        Navigator.pushNamed(context, ViewTaskScreen.path);
-      },
+      onTap: onTap,
       child: Container(
         margin: EdgeInsets.only(bottom: 14),
         child: Column(

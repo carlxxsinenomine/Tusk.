@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:tusky/core/theme/theme.dart';
 import 'package:tusky/features/add_task/presentation/widgets/input_textfield.dart';
 import 'package:tusky/features/home/domain/entities/task_entity.dart';
@@ -87,8 +88,8 @@ class _AddTaskScreenState extends ConsumerState<AddTaskScreen> {
                         updatedAt: DateTime.now().toUtc(),
                       ),
                     );
-
-                Navigator.pop(context);
+                if (!context.mounted) return;
+                context.pop<bool>(true);
               },
               buttonLabel: "Save task",
               buttonDesc: "Just a title and a description.",
