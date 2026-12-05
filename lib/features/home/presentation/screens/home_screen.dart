@@ -71,7 +71,12 @@ class HomeScreen extends ConsumerWidget {
                             return ItemCard(
                               title: task.title,
                               description: task.description,
-                              onTap: () {},
+                              onTap: () {
+                                context.pushNamed<void>(
+                                  'view_task',
+                                  pathParameters: {'taskID': task.taskID},
+                                );
+                              },
                             );
                           },
                         ),

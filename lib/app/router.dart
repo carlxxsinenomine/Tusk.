@@ -19,10 +19,10 @@ final routerProvider = Provider<GoRouter>((ref) {
             builder: (context, state) => const AddTaskScreen(),
           ),
           GoRoute(
-            path: ViewTaskScreen.path,
-            name: 'view_task/:taskID',
+            path: "${ViewTaskScreen.path}/:taskID",
+            name: 'view_task',
             builder: (context, state) =>
-                ViewTaskScreen(taskID: state.pathParameters['taskID']),
+                ViewTaskScreen(taskID: state.pathParameters['taskID']!),
           ),
         ],
       ),
