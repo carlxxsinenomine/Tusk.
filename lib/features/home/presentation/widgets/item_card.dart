@@ -2,14 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:tusky/features/view_task/presentation/screens/view_task_screen.dart';
 
 class ItemCard extends StatelessWidget {
-  const ItemCard({super.key});
+  final String title;
+  final String description;
+  final VoidCallback onTap;
+
+  const ItemCard({super.key, required this.title, required this.description, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () {
-        Navigator.pushNamed(context, ViewTaskScreen.path);
-      },
+      onTap: onTap,
       child: Container(
         margin: EdgeInsets.only(bottom: 14),
         child: Column(
@@ -21,16 +23,16 @@ class ItemCard extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text(
-                        "Plan the week",
+                      Text(
+                        title,
                         style: TextStyle(
                           fontFamily: "Inter",
                           fontSize: 17,
                           fontWeight: FontWeight.w500,
                         ),
                       ),
-                      const Text(
-                        "Review your priorities and choose three things to focus on.",
+                      Text(
+                        description,
                         style: TextStyle(fontSize: 13, color: Colors.black),
                       ),
                     ],

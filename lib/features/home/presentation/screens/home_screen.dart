@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:tusky/core/theme/theme.dart';
 import 'package:tusky/features/add_task/presentation/screens/add_task_screen.dart';
 import 'package:tusky/features/home/presentation/view_models/task_state.dart';
@@ -64,9 +65,14 @@ class HomeScreen extends ConsumerWidget {
                   child: tasks.isEmpty
                       ? Center(child: Text("No task yet"))
                       : ListView.builder(
+                          itemCount: tasks.length,
                           itemBuilder: (context, index) {
                             final task = tasks[index];
-                            return ItemCard();
+                            return ItemCard(
+                              title: task.title,
+                              description: task.description,
+                              onTap: () {},
+                            );
                           },
                         ),
                 ),
@@ -74,8 +80,14 @@ class HomeScreen extends ConsumerWidget {
             ),
             // Add task button
             ButtonComponent(
-              onTap: () {
-                Navigator.pushNamed(context, AddTaskScreen.path);
+              onTap: () async {
+                final result = await context.pushNamed<bool>("add_task");
+                if (!context.mounted) return;
+                if (result == true) {
+                  ScaffoldMessenger.of(
+                    context,
+                  ).showSnackBar(const SnackBar(content: Text("Task saved")));
+                }
               },
               buttonLabel: "+ New Task",
               buttonDesc: "Keep it simple. Make it happen.",

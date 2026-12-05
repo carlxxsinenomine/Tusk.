@@ -1,15 +1,20 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tusky/core/theme/theme.dart';
+import 'package:tusky/features/home/presentation/view_models/task_detail_view_model.dart';
 import 'package:tusky/shared/widgets/button_component.dart';
 import 'package:tusky/shared/widgets/header.dart';
 import 'package:tusky/shared/widgets/small_header.dart';
 
-class ViewTaskScreen extends StatelessWidget {
+class ViewTaskScreen extends ConsumerWidget {
   static const String path = "/view_task";
-  const ViewTaskScreen({super.key});
+  final String? taskID;
+  const ViewTaskScreen({super.key, this.taskID});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final state = ref.watch(taskDetailViewModelProvider(taskID!));
+    
     return Scaffold(
       body: Padding(
         padding: ScreenLayout.screenPadding,
