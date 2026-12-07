@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:tusky/core/theme/theme.dart';
-import 'package:tusky/features/add_task/presentation/screens/add_task_screen.dart';
 import 'package:tusky/features/home/presentation/view_models/task_state.dart';
 import 'package:tusky/features/home/presentation/view_models/task_view_model.dart';
 import 'package:tusky/features/home/presentation/widgets/header_home.dart';
@@ -107,7 +106,7 @@ class HomeScreen extends ConsumerWidget {
 class _ErrorView extends StatelessWidget {
   final String message;
   final VoidCallback onRetry;
-  const _ErrorView({super.key, required this.message, required this.onRetry});
+  const _ErrorView({required this.message, required this.onRetry});
 
   @override
   Widget build(BuildContext context) {

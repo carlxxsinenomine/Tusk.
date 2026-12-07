@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:tusky/core/theme/theme.dart';
 import 'package:tusky/features/home/presentation/view_models/task_detail_state.dart';
 import 'package:tusky/features/home/presentation/view_models/task_detail_view_model.dart';
+import 'package:tusky/features/home/presentation/view_models/task_view_model.dart';
 import 'package:tusky/shared/widgets/button_component.dart';
 import 'package:tusky/shared/widgets/header.dart';
 import 'package:tusky/shared/widgets/small_header.dart';
@@ -60,14 +62,20 @@ class ViewTaskScreen extends ConsumerWidget {
                       ),
                       SmallHeader(label: "DESCRIPTION"),
                       const SizedBox(height: 8),
-                      Text(
-                        task.description,
-                        style: TextStyle(fontSize: 17),
-                      ),
+                      Text(task.description, style: TextStyle(fontSize: 17)),
                     ],
                   ),
                 },
               ),
+            ),
+            ButtonComponent(
+              buttonColor: Colors.black,
+              textColor: Colors.white,
+              buttonLabel: "Delete task",
+              onTap: () async {
+                await ref.read(tasksViewModelProvider.notifier).delete(taskID);
+                Navigator.pop(context);
+              },
             ),
             ButtonComponent(
               buttonColor: Colors.white,
@@ -75,7 +83,7 @@ class ViewTaskScreen extends ConsumerWidget {
               buttonLabel: "Back to tasks",
               buttonDesc: "Back to your lists, whenever you're ready",
               onTap: () {
-                Navigator.pop(context);
+                context.pop();
               },
             ),
           ],
