@@ -2,14 +2,14 @@ import 'package:flutter/material.dart';
 
 class ButtonComponent extends StatelessWidget {
   final String buttonLabel;
-  final String buttonDesc;
+  final String? buttonDesc;
   final VoidCallback onTap;
   final Color? textColor;
   final Color? buttonColor;
   const ButtonComponent({
     super.key,
     required this.buttonLabel,
-    required this.buttonDesc,
+    this.buttonDesc,
     required this.onTap,
 
     this.textColor,
@@ -47,11 +47,13 @@ class ButtonComponent extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: 14),
-        Text(
-          "$buttonDesc",
-          style: TextStyle(fontSize: 11, color: Colors.black),
-        ),
+        if(buttonDesc != null)
+          const SizedBox(height: 14),
+        if(buttonDesc != null)
+          Text(
+            "$buttonDesc",
+            style: TextStyle(fontSize: 11, color: Colors.black),
+          ),
         const SizedBox(height: 14),
       ],
     );

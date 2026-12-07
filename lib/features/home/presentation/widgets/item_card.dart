@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:tusky/features/view_task/presentation/screens/view_task_screen.dart';
 
 class ItemCard extends StatelessWidget {
   final String title;
